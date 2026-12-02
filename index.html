@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2563eb">
+<title>CasonNote – Sổ tay thông minh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box} :root{--blue:#2563eb;--blue2:#1d4ed8;--ink:#172033;--muted:#7b8497;--line:#e8edf5;--bg:#f5f7fb;--white:#fff}body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--ink);font-size:14px}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}.muted{color:var(--muted)}.tiny{font-size:11px}.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#eff6ff,#f8fbff 55%,#eef2ff)}.auth-card{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;padding:36px;box-shadow:0 20px 60px #1e3a8a12;text-align:center}.brand-mark{width:54px;height:54px;border-radius:17px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800;margin:0 auto 12px;box-shadow:0 8px 20px #2563eb40}.auth-card h1{margin:0;font-size:27px}.auth-card>p{margin:8px 0 24px}.tabs{display:flex;background:#f1f5f9;padding:4px;border-radius:10px;margin:22px 0;text-align:center}.tab{flex:1;padding:10px;border-radius:8px;background:transparent;color:var(--muted);font-weight:600}.tab.active{background:#fff;color:var(--blue);box-shadow:0 1px 4px #0f172a12}label{display:block;font-size:12px;font-weight:700;margin:14px 0 7px;color:#475569}input,textarea,select{width:100%;padding:12px 13px;border:1px solid #dfe5ef;border-radius:10px;background:#fff;color:var(--ink);outline:none}input:focus,textarea:focus,select:focus{border-color:#78a5ff;box-shadow:0 0 0 3px #2563eb12}textarea{resize:vertical}.primary,.secondary{padding:11px 16px;border-radius:10px;font-weight:700;transition:.2s}.primary{background:var(--blue);color:white}.primary:hover{background:var(--blue2);transform:translateY(-1px)}.secondary{background:#eff6ff;color:var(--blue)}.full{width:100%;margin-top:20px}.message{font-size:12px;min-height:16px;color:#dc2626}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#fff;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;z-index:3}.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;padding:0 10px 34px}.brand-mark.small{width:36px;height:36px;border-radius:12px;font-size:19px;margin:0}.side-label,.eyebrow{font-size:9px;letter-spacing:1.4px;color:#9aa4b5;font-weight:800;padding:0 12px 12px}.nav-item{display:flex;align-items:center;gap:13px;width:100%;padding:12px 13px;border-radius:10px;background:transparent;color:#647084;text-align:left;font-weight:600;margin:3px 0}.nav-item span{font-size:19px;width:20px;text-align:center}.nav-item:hover,.nav-item.active{background:#eff6ff;color:var(--blue)}.sidebar-bottom{margin-top:auto}.user-mini{display:flex;align-items:center;gap:10px;padding:14px 8px;border-top:1px solid var(--line);margin-bottom:7px}.avatar{width:35px;height:35px;border-radius:50%;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;font-weight:800}.user-meta{min-width:0;display:flex;flex-direction:column;gap:4px}.user-meta b{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:145px}.user-meta small{font-size:10px;color:var(--muted)}.logout{font-size:12px}.main{margin-left:245px;padding:28px 36px 55px;max-width:1600px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:27px}.topbar h2{font-size:22px;margin:5px 0 0}.topbar .eyebrow{padding:0}.top-actions{display:flex;align-items:center;gap:17px}.today{font-size:12px;color:var(--muted)}.welcome{background:linear-gradient(110deg,#1e40af,#3b82f6);border-radius:18px;padding:25px 30px;color:#fff;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;overflow:hidden}.welcome h1{margin:0 0 7px;font-size:23px}.welcome p{margin:0;color:#dbeafe;font-size:12px}.welcome-icon{font-size:52px;opacity:.9}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}.stat-card,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:#667085;font-size:11px;font-weight:600}.stat-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:9px;font-size:16px}.blue{background:#eff6ff;color:#2563eb}.purple{background:#f3e8ff;color:#9333ea}.green{background:#dcfce7;color:#16a34a}.orange{background:#ffedd5;color:#ea580c}.stat-card strong{display:block;font-size:27px;margin:13px 0 5px}.stat-card small{color:#9aa4b5;font-size:10px}.content-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:16px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}.panel-head h3,.page-tools h3{margin:0;font-size:14px}.panel-head p,.page-tools p{margin:5px 0 0;color:var(--muted);font-size:11px}.text-btn{background:transparent;color:var(--blue);font-size:11px;font-weight:700}.page-tools{display:flex;align-items:center;justify-content:space-between;margin:7px 0 20px}.filters{display:flex;gap:10px;margin-bottom:15px}.filters input{max-width:420px}.filters select{max-width:210px}.task-list,.note-list,.inbox-list{display:flex;flex-direction:column;gap:9px}.empty{color:#9aa4b5;text-align:center;padding:30px 15px;font-size:12px}.task-row{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #edf0f5;border-radius:11px}.task-check{width:19px;height:19px;accent-color:var(--blue);flex-shrink:0}.task-info{flex:1;min-width:0}.task-info b{display:block;font-size:12px;margin-bottom:5px}.task-info small{font-size:10px;color:var(--muted)}.task-status{font-size:9px;padding:5px 8px;border-radius:20px;background:#f1f5f9;color:#64748b;white-space:nowrap}.status-doing{background:#eff6ff;color:#2563eb}.status-done{background:#dcfce7;color:#15803d}.task-late{color:#dc2626!important}.row-actions{display:flex;gap:5px}.mini-btn{background:#f1f5f9;color:#64748b;border-radius:7px;padding:6px 8px;font-size:11px}.notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.note-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;min-height:145px;display:flex;flex-direction:column}.note-card h4{font-size:13px;margin:0 0 9px}.note-card p{font-size:11px;line-height:1.6;color:#697386;white-space:pre-wrap;overflow:hidden;max-height:72px;margin:0}.note-foot{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;color:#9aa4b5;font-size:9px}.inbox-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.stack-form textarea{min-height:150px}.form-actions{display:flex;gap:9px;margin-top:15px}.analysis{margin-top:15px;padding:14px;border-radius:11px;background:#eff6ff;color:#1e40af;font-size:12px;line-height:1.6}.inbox-item{border:1px solid #edf0f5;border-radius:11px;padding:13px}.inbox-item p{font-size:11px;color:#647084;white-space:pre-wrap;max-height:70px;overflow:hidden}.inbox-item small{color:#9aa4b5;font-size:10px}.pill{border-radius:30px;padding:6px 9px;font-size:9px;font-weight:700}.blue-pill{background:#eff6ff;color:#2563eb}.modal{position:fixed;inset:0;background:#0f172a66;display:grid;place-items:center;padding:18px;z-index:10}.modal-card{width:min(520px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:17px;padding:23px;box-shadow:0 25px 70px #0f172a30}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal-head h3{margin:0;font-size:17px}.icon-btn{background:#f1f5f9;border-radius:8px;width:30px;height:30px;font-size:20px;color:#64748b}.modal-form .form-actions{justify-content:flex-end}.toast{position:fixed;bottom:24px;right:24px;background:#172033;color:#fff;padding:12px 17px;border-radius:10px;font-size:12px;opacity:0;transform:translateY(10px);transition:.25s;z-index:20;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1000px){.sidebar{width:210px}.main{margin-left:210px;padding:24px}.stats{grid-template-columns:repeat(2,1fr)}.content-grid,.inbox-layout{grid-template-columns:1fr}.notes-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.sidebar{inset:auto 0 0;width:100%;height:66px;padding:5px 7px;border-right:0;border-top:1px solid var(--line);flex-direction:row;justify-content:space-around}.brand,.side-label,.sidebar-bottom{display:none}.sidebar nav{display:flex;width:100%;justify-content:space-around}.nav-item{width:auto;flex:1;justify-content:center;flex-direction:column;gap:2px;padding:5px 2px;margin:0;font-size:9px}.nav-item span{font-size:17px}.main{margin:0;padding:20px 15px 90px}.topbar{align-items:flex-start}.today{display:none}.topbar h2{font-size:19px}.top-actions .primary{padding:9px 11px;font-size:11px}.welcome{padding:20px}.welcome h1{font-size:19px}.welcome-icon{font-size:37px}.stats{gap:9px}.stat-card{padding:13px}.stat-card strong{font-size:23px}.content-grid{gap:12px}.notes-grid{grid-template-columns:1fr}.page-tools{gap:10px;align-items:flex-start}.page-tools .primary{font-size:10px;padding:10px}.filters{flex-direction:column}.filters input,.filters select{max-width:none}.task-status{display:none}.form-actions{flex-direction:column}.auth-card{padding:27px 22px}}
+
+
+.feature-status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700}
+.ai-result{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;border:1px solid var(--line);padding:14px;border-radius:10px;font-size:12px;color:#334155;max-height:360px;overflow:auto}
+#filesPage .panel,#sharingPage .panel,#aiPage .panel{margin-bottom:14px}
+@media(max-width:680px){.sidebar nav{overflow-x:auto}.sidebar nav .nav-item{min-width:64px;font-size:8px}.sidebar nav .nav-item span{font-size:15px}}
+
+</style>
+</head>
+<body>
+<div id="authView" class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand-mark">C</div>
+    <h1>CasonNote</h1>
+    <p class="muted">Sổ tay thông minh – mọi việc trong tầm tay</p>
+    <div class="tabs">
+      <button id="loginTab" class="tab active">Đăng nhập</button>
+      <button id="registerTab" class="tab">Tạo tài khoản</button>
+    </div>
+    <form id="authForm">
+      <label>Email</label><input id="authEmail" type="email" placeholder="ban@example.com" required autocomplete="email">
+      <label>Mật khẩu</label><input id="authPassword" type="password" placeholder="Ít nhất 6 ký tự" required minlength="6" autocomplete="current-password">
+      <button id="authSubmit" class="primary full" type="submit">Đăng nhập</button>
+    </form>
+    <p id="authMessage" class="message"></p>
+    <p class="tiny muted">Tài khoản của mỗi người có không gian dữ liệu riêng.</p>
+  </div>
+</div>
+
+<div id="appView" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark small">C</div><span>CasonNote</span></div>
+    <div class="side-label">KHÔNG GIAN CỦA BẠN</div>
+    <nav>
+      <button class="nav-item active" data-page="dashboard"><span>⌂</span>Tổng quan</button>
+      <button class="nav-item" data-page="tasks"><span>☑</span>Công việc</button>
+      <button class="nav-item" data-page="notes"><span>▤</span>Sổ tay</button>
+      <button class="nav-item" data-page="inbox"><span>↧</span>Zalo Inbox</button>
+      <button class="nav-item" data-page="calendar"><span>▦</span>Lịch công việc</button>
+      <button class="nav-item" data-page="files"><span>▧</span>Tệp tài liệu</button>
+      <button class="nav-item" data-page="sharing"><span>⇄</span>Chia sẻ</button>
+      <button class="nav-item" data-page="ai"><span>✦</span>AI thông minh</button>
+      <button class="nav-item" data-page="features"><span>✓</span>Tính năng</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="user-mini"><div class="avatar" id="userAvatar">C</div><div class="user-meta"><b id="userEmail">Tài khoản</b><small>Không gian cá nhân</small></div></div>
+      <button id="logoutBtn" class="nav-item logout"><span>⇥</span>Đăng xuất</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">CASONNOTE WORKSPACE</div><h2 id="pageTitle">Tổng quan</h2></div>
+      <div class="top-actions"><span class="today" id="todayLabel"></span><button class="secondary" id="enableReminders">Bật nhắc việc</button><button class="primary" id="quickAddBtn">＋ Tạo mới</button></div>
+    </header>
+    <section id="dashboardPage" class="page">
+      <div class="welcome"><div><h1>Xin chào! <span>✨</span></h1><p>Hãy sắp xếp công việc để ngày hôm nay hiệu quả hơn.</p></div><div class="welcome-icon">✍️</div></div>
+      <div class="stats">
+        <div class="stat-card"><div class="stat-top"><span>Tổng công việc</span><span class="stat-icon blue">▦</span></div><strong id="statTotal">0</strong><small>Tất cả nhiệm vụ của bạn</small></div>
+        <div class="stat-card"><div class="stat-top"><span>Đang thực hiện</span><span class="stat-icon purple">◷</span></div><strong id="statDoing">0</strong><small>Đang trong tiến độ</small></div>
+        <div class="stat-card"><div class="stat-top"><span>Đã hoàn thành</span><span class="stat-icon green">✓</span></div><strong id="statDone">0</strong><small>Việc đã xử lý xong</small></div>
+        <div class="stat-card"><div class="stat-top"><span>Quá hạn</span><span class="stat-icon orange">!</span></div><strong id="statLate">0</strong><small>Cần được chú ý</small></div>
+      </div>
+      <div class="content-grid">
+        <div class="panel"><div class="panel-head"><div><h3>Công việc gần đây</h3><p>Các nhiệm vụ bạn cần theo dõi</p></div><button class="text-btn" data-goto="tasks">Xem tất cả →</button></div><div id="dashboardTasks" class="task-list empty">Chưa có công việc nào.</div></div>
+        <div class="panel"><div class="panel-head"><div><h3>Ghi chú mới</h3><p>Những nội dung vừa lưu</p></div><button class="text-btn" data-goto="notes">Xem tất cả →</button></div><div id="dashboardNotes" class="note-list empty">Chưa có ghi chú nào.</div></div>
+      </div>
+    </section>
+
+    <section id="tasksPage" class="page hidden">
+      <div class="page-tools"><div><h3>Danh sách công việc</h3><p>Quản lý tiến độ và thời hạn của bạn.</p></div><button class="primary" id="addTaskBtn">＋ Thêm công việc</button></div>
+      <div class="filters"><input id="taskSearch" placeholder="⌕  Tìm công việc..."><select id="taskFilter"><option value="all">Tất cả trạng thái</option><option value="todo">Chưa thực hiện</option><option value="doing">Đang thực hiện</option><option value="done">Hoàn thành</option></select></div>
+      <div id="tasksList" class="panel task-list empty">Chưa có công việc nào.</div>
+    </section>
+
+    <section id="notesPage" class="page hidden">
+      <div class="page-tools"><div><h3>Sổ tay của tôi</h3><p>Lưu ý tưởng, thông tin và tài liệu quan trọng.</p></div><button class="primary" id="addNoteBtn">＋ Tạo ghi chú</button></div>
+      <div class="filters"><input id="noteSearch" placeholder="⌕  Tìm trong ghi chú..."></div>
+      <div id="notesList" class="notes-grid empty">Chưa có ghi chú nào.</div>
+    </section>
+
+    <section id="inboxPage" class="page hidden">
+      <div class="page-tools"><div><h3>Zalo Inbox</h3><p>Dán hoặc chia sẻ nội dung từ Zalo vào đây để lưu lại.</p></div></div>
+      <div class="inbox-layout">
+        <div class="panel">
+          <div class="panel-head"><div><h3>Tiếp nhận nội dung</h3><p>CasonNote không tự đọc tin nhắn Zalo cá nhân.</p></div><span class="pill blue-pill">Lưu nhanh</span></div>
+          <form id="inboxForm" class="stack-form">
+            <label>Nội dung tin nhắn / thông tin</label>
+            <textarea id="inboxContent" rows="6" placeholder="Dán nội dung đã sao chép từ Zalo vào đây..." required></textarea>
+            <label>Nguồn hoặc người gửi (không bắt buộc)</label><input id="inboxSource" placeholder="Ví dụ: Nhóm lớp, Cô chủ nhiệm...">
+            <div class="form-actions"><button type="button" id="analyzeBtn" class="secondary">✦ Phân tích nội dung</button><button class="primary" type="submit">Lưu vào Inbox</button></div>
+          </form>
+          <div id="analysisResult" class="analysis hidden"></div>
+        </div>
+        <div class="panel"><div class="panel-head"><div><h3>Nội dung đã lưu</h3><p>Chuyển thành công việc hoặc ghi chú.</p></div></div><div id="inboxList" class="inbox-list empty">Chưa có nội dung nào.</div></div>
+      </div>
+    </section>
+
+    <section id="calendarPage" class="page hidden">
+      <div class="page-tools"><div><h3>Lịch công việc</h3><p>Các nhiệm vụ được sắp xếp theo hạn hoàn thành.</p></div></div>
+      <div class="panel"><div class="panel-head"><div><h3>Lịch trình sắp tới</h3><p>Công việc có ngày đến hạn</p></div></div><div id="calendarList" class="task-list empty">Chưa có lịch công việc.</div></div>
+    </section>
+
+    <section id="filesPage" class="page hidden">
+      <div class="page-tools"><div><h3>Tệp tài liệu</h3><p>Lưu ảnh, PDF, Word vào Firebase Storage (tối đa 15 MB/tệp).</p></div></div>
+      <div class="panel">
+        <label>Chọn tệp để tải lên</label>
+        <input id="fileInput" type="file" accept="image/*,.pdf,.doc,.docx">
+        <p class="tiny muted">Hỗ trợ JPG, PNG, WEBP, PDF, DOC, DOCX. Cần bật Firebase Storage và cài Storage Rules.</p>
+      </div>
+      <div class="panel" style="margin-top:15px"><div class="panel-head"><h3>Tệp đã tải</h3></div><div id="filesList" class="inbox-list empty">Chưa có tệp nào.</div></div>
+    </section>
+    <section id="sharingPage" class="page hidden">
+      <div class="page-tools"><div><h3>Chia sẻ công việc</h3><p>Gửi công việc tới email đã đăng ký CasonNote.</p></div></div>
+      <div class="panel">
+        <form id="shareForm" class="stack-form">
+          <label>Email người nhận</label><input id="shareEmail" type="email" required placeholder="nguoinhan@example.com">
+          <label>Tên công việc</label><input id="shareTitle" required placeholder="Ví dụ: Chuẩn bị báo cáo">
+          <label>Mô tả</label><textarea id="shareDescription" rows="3"></textarea>
+          <label>Hạn hoàn thành</label><input id="shareDue" type="date">
+          <div class="form-actions"><button class="primary">Gửi công việc</button></div>
+        </form>
+      </div>
+      <div class="content-grid" style="margin-top:15px">
+        <div class="panel"><div class="panel-head"><h3>Công việc được giao cho tôi</h3></div><div id="sharedIncoming" class="inbox-list empty">Chưa có công việc được chia sẻ.</div></div>
+        <div class="panel"><div class="panel-head"><h3>Công việc tôi đã chia sẻ</h3></div><div id="sharedOutgoing" class="inbox-list empty">Chưa chia sẻ công việc nào.</div></div>
+      </div>
+    </section>
+    <section id="aiPage" class="page hidden">
+      <div class="page-tools"><div><h3>AI phân tích thông minh</h3><p>Phân tích nội dung Zalo, email hoặc tài liệu qua backend AI riêng.</p></div></div>
+      <div class="panel">
+        <label>Nội dung cần phân tích</label><textarea id="smartAiContent" rows="7" placeholder="Dán nội dung cần AI phân tích..."></textarea>
+        <div class="form-actions"><button id="smartAnalyzeBtn" class="primary" type="button">✦ Phân tích bằng AI</button></div>
+        <label>Kết quả</label><pre id="smartAiResult" class="ai-result hidden"></pre>
+      </div>
+      <div class="panel" style="margin-top:15px">
+        <h3>Cấu hình AI backend</h3>
+        <p class="muted tiny">Nhập URL HTTPS của Cloud Function/API backend do bạn triển khai. Không dán API key AI vào đây hoặc vào HTML.</p>
+        <label>AI endpoint URL</label><input id="aiEndpoint" type="url" placeholder="https://...">
+        <div class="form-actions"><button id="saveAiEndpoint" type="button" class="secondary">Lưu endpoint</button></div>
+      </div>
+    </section>
+
+    <section id="featuresPage" class="page hidden">
+      <div class="page-tools"><div><h3>Tình trạng tính năng</h3><p>Danh sách các chức năng hiện có trong CasonNote Full.</p></div></div>
+      <div class="panel feature-panel"><div class="feature-table-wrap"><table class="feature-table">
+        <thead><tr><th>Chức năng</th><th>Tình trạng</th></tr></thead><tbody>
+          <tr><td>Đăng ký, đăng nhập nhiều tài khoản</td><td>Đã có</td></tr>
+          <tr><td>Tách dữ liệu theo tài khoản</td><td>Đã có</td></tr>
+          <tr><td>Ghi chú và công việc</td><td>Đã có</td></tr>
+          <tr><td>Tiếp nhận nội dung Zalo bằng cách dán</td><td>Đã có</td></tr>
+          <tr><td>Phân tích từ khóa cơ bản</td><td>Đã có</td></tr>
+          <tr><td>Tải ảnh, PDF, Word lên Storage</td><td>Đã có – cần bật Storage</td></tr>
+          <tr><td>Chia sẻ công việc qua email CasonNote</td><td>Đã có – cần Rules mới</td></tr>
+          <tr><td>Nhắc việc bằng thông báo trình duyệt khi app mở</td><td>Đã có – cần cấp quyền</td></tr>
+          <tr><td>AI phân tích thông minh</td><td>Cần triển khai backend AI</td></tr>
+          <tr><td>Đọc tự động toàn bộ tin nhắn Zalo cá nhân</td><td>Không hỗ trợ qua API công khai</td></tr>
+        </tbody></table></div>
+        <p class="feature-note">Nhắc việc nền khi đóng trình duyệt cần thêm Firebase Cloud Messaging và service worker. AI cần Cloud Functions/backend; không được đặt khóa bí mật trong file HTML.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h3 id="modalTitle">Tạo mới</h3><button id="closeModal" class="icon-btn">×</button></div><div id="modalBody"></div></div></div>
+<div id="toast" class="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy, serverTimestamp, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+/* 1) Dán cấu hình Firebase của dự án vào đây. */
+const firebaseConfig = {
+  apiKey : "AIzaSyDfLtZhK-OoHkmWutyPAXtqqiZQe6Dyt9U" , 
+  authDomain : "casonnote.firebaseapp.com" , 
+  projectId : "casonnote" , 
+  storageBucket : "casonnote.firebasestorage.app" , 
+  messagingSenderId : "471392564754" , 
+  appId : "1:471392564754:web:a231a7e66f624e74e94acb" , 
+  measurementId : "G-5DHTPMVG4N" 
+};
+
+const configReady = !Object.values(firebaseConfig).some(v => !v || String(v).includes("YOUR_"));
+const authView = document.querySelector("#authView");
+const appView = document.querySelector("#appView");
+const authForm = document.querySelector("#authForm");
+const authMessage = document.querySelector("#authMessage");
+const authSubmit = document.querySelector("#authSubmit");
+let mode = "login", auth, db, storage, currentUser = null, tasks = [], notes = [], inbox = [], files = [], sharedIncoming = [], sharedOutgoing = [], activePage = "dashboard";
+let firebaseInitError = null;
+
+// Khởi tạo Firebase an toàn: nếu cấu hình sai, trang vẫn hoạt động và hiện lỗi rõ ràng.
+if (configReady) {
+  try {
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
+    storage = getStorage(app);
+    onAuthStateChanged(auth, async user => {
+      currentUser = user;
+      if (user) {
+        authView.classList.add("hidden"); appView.classList.remove("hidden");
+        document.querySelector("#userEmail").textContent = user.email;
+        document.querySelector("#userAvatar").textContent = (user.email || "C").charAt(0).toUpperCase();
+        document.querySelector("#todayLabel").textContent = new Date().toLocaleDateString("vi-VN",{weekday:"long",day:"2-digit",month:"long",year:"numeric"});
+        await loadAll();
+        await loadExtras();
+      } else { appView.classList.add("hidden"); authView.classList.remove("hidden"); }
+    }, error => {
+      authMessage.textContent = "Không khởi tạo được phiên đăng nhập: " + friendlyError(error);
+    });
+  } catch (error) {
+    firebaseInitError = error;
+    console.error("Firebase initialization error:", error);
+  }
+}
+
+function showAuthSetupMessage() {
+  if (!configReady) {
+    authMessage.textContent = "Chưa kết nối Firebase: hãy dán firebaseConfig thật vào đầu file app.js (thay toàn bộ YOUR_...).";
+  } else if (firebaseInitError) {
+    authMessage.textContent = "Cấu hình Firebase chưa hợp lệ: " + (firebaseInitError.message || "hãy kiểm tra lại firebaseConfig.");
+  }
+}
+if (!configReady || firebaseInitError) showAuthSetupMessage();
+
+document.querySelector("#loginTab").onclick = () => setMode("login");
+document.querySelector("#registerTab").onclick = () => setMode("register");
+function setMode(next) {
+  mode = next;
+  document.querySelector("#loginTab").classList.toggle("active",mode==="login");
+  document.querySelector("#registerTab").classList.toggle("active",mode==="register");
+  document.querySelector("#authSubmit").textContent = mode==="login" ? "Đăng nhập" : "Tạo tài khoản";
+  document.querySelector("#authPassword").autocomplete = mode==="login" ? "current-password" : "new-password";
+  authMessage.textContent = "";
+  showAuthSetupMessage();
+}
+authForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!configReady || !auth) { showAuthSetupMessage(); return; }
+  const email = document.querySelector("#authEmail").value.trim();
+  const password = document.querySelector("#authPassword").value;
+  const oldLabel = authSubmit.textContent;
+  authSubmit.disabled = true;
+  authSubmit.textContent = mode === "register" ? "Đang tạo tài khoản..." : "Đang đăng nhập...";
+  authMessage.textContent = "";
+  try {
+    if (mode==="register") await createUserWithEmailAndPassword(auth,email,password);
+    else await signInWithEmailAndPassword(auth,email,password);
+    authMessage.textContent = "";
+  } catch(err) {
+    authMessage.textContent = friendlyError(err);
+    console.error("Authentication error:", err);
+  } finally {
+    authSubmit.disabled = false;
+    authSubmit.textContent = oldLabel;
+  }
+});
+document.querySelector("#logoutBtn").onclick = () => signOut(auth);
+
+function userCol(name) { return collection(db,"users",currentUser.uid,name); }
+async function loadCollection(name, sortField="createdAt") {
+  const q = query(userCol(name),orderBy(sortField,"desc"));
+  const snap = await getDocs(q);
+  return snap.docs.map(d=>({id:d.id,...d.data()}));
+}
+async function loadAll() {
+  try {
+    [tasks,notes,inbox] = await Promise.all([loadCollection("tasks","createdAt"),loadCollection("notes","createdAt"),loadCollection("inbox","createdAt")]);
+    renderAll();
+  } catch(e) { toast("Không tải được dữ liệu: "+e.message); }
+}
+async function addRecord(name,data) {
+  await addDoc(userCol(name),{...data,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  await loadAll(); toast("Đã lưu thành công.");
+}
+async function patchRecord(name,id,data) {
+  await updateDoc(doc(db,"users",currentUser.uid,name,id),{...data,updatedAt:serverTimestamp()});
+  await loadAll(); toast("Đã cập nhật.");
+}
+async function removeRecord(name,id) {
+  if (!confirm("Bạn có chắc muốn xóa mục này?")) return;
+  await deleteDoc(doc(db,"users",currentUser.uid,name,id)); await loadAll(); toast("Đã xóa.");
+}
+function safe(s="") { return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function dateText(v) { if(!v)return "Chưa đặt hạn"; const d=new Date(v+"T00:00:00"); return d.toLocaleDateString("vi-VN"); }
+function statusLabel(s) { return s==="done"?"Hoàn thành":s==="doing"?"Đang thực hiện":"Chưa thực hiện"; }
+function isLate(t) { return t.dueDate && t.dueDate < new Date().toISOString().slice(0,10) && t.status!=="done"; }
+function renderAll() {
+  document.querySelector("#statTotal").textContent=tasks.length;
+  document.querySelector("#statDoing").textContent=tasks.filter(t=>t.status==="doing").length;
+  document.querySelector("#statDone").textContent=tasks.filter(t=>t.status==="done").length;
+  document.querySelector("#statLate").textContent=tasks.filter(isLate).length;
+  const recent=[...tasks].sort((a,b)=>(a.dueDate||"9999").localeCompare(b.dueDate||"9999")).slice(0,6);
+  document.querySelector("#dashboardTasks").innerHTML=recent.length?recent.map(taskHTML).join(""):"Chưa có công việc nào.";
+  document.querySelector("#dashboardNotes").innerHTML=notes.slice(0,4).map(n=>`<div class="inbox-item"><b>${safe(n.title)}</b><p>${safe(n.content)}</p></div>`).join("")||"Chưa có ghi chú nào.";
+  renderTasks(); renderNotes(); renderInbox(); renderCalendar();
+}
+function taskHTML(t) {
+  return `<div class="task-row"><input class="task-check" type="checkbox" data-done="${t.id}" ${t.status==="done"?"checked":""}><div class="task-info"><b>${safe(t.title)}</b><small class="${isLate(t)?"task-late":""}">${t.dueDate?"Hạn: "+dateText(t.dueDate):"Chưa đặt hạn"} · ${safe(t.source||"Nhập thủ công")}</small></div><span class="task-status ${t.status==="done"?"status-done":t.status==="doing"?"status-doing":""}">${statusLabel(t.status)}</span><div class="row-actions"><button class="mini-btn" data-edit-task="${t.id}">Sửa</button><button class="mini-btn" data-delete-task="${t.id}">×</button></div></div>`;
+}
+function renderTasks() {
+  const term=(document.querySelector("#taskSearch")?.value||"").toLowerCase(), filter=document.querySelector("#taskFilter")?.value||"all";
+  const arr=tasks.filter(t=>(t.title+" "+(t.description||"")).toLowerCase().includes(term)&&(filter==="all"||t.status===filter));
+  document.querySelector("#tasksList").innerHTML=arr.length?arr.map(taskHTML).join(""):"Không tìm thấy công việc.";
+}
+function renderNotes() {
+  const term=(document.querySelector("#noteSearch")?.value||"").toLowerCase();
+  const arr=notes.filter(n=>(n.title+" "+n.content).toLowerCase().includes(term));
+  document.querySelector("#notesList").innerHTML=arr.length?arr.map(n=>`<article class="note-card"><h4>${safe(n.title)}</h4><p>${safe(n.content)}</p><div class="note-foot"><span>${safe(n.category||"Ghi chú")}</span><span><button class="mini-btn" data-edit-note="${n.id}">Sửa</button> <button class="mini-btn" data-delete-note="${n.id}">×</button></span></div></article>`).join(""):"Chưa có ghi chú nào.";
+}
+function renderInbox() {
+  document.querySelector("#inboxList").innerHTML=inbox.length?inbox.map(i=>`<div class="inbox-item"><b>${safe(i.source||"Nội dung đã lưu")}</b><p>${safe(i.content)}</p><small>${i.createdAt?.toDate?i.createdAt.toDate().toLocaleString("vi-VN"):"Vừa lưu"}</small><div class="row-actions" style="margin-top:9px"><button class="mini-btn" data-inbox-task="${i.id}">Tạo công việc</button><button class="mini-btn" data-inbox-note="${i.id}">Tạo ghi chú</button><button class="mini-btn" data-delete-inbox="${i.id}">Xóa</button></div></div>`).join(""):"Chưa có nội dung nào.";
+}
+function renderCalendar() {
+  const arr=tasks.filter(t=>t.dueDate&&t.status!=="done").sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+  document.querySelector("#calendarList").innerHTML=arr.length?arr.map(taskHTML).join(""):"Chưa có lịch công việc.";
+}
+function showPage(page) {
+  activePage=page;
+  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+  document.querySelector("#"+page+"Page").classList.remove("hidden");
+  document.querySelectorAll(".nav-item[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  document.querySelector("#pageTitle").textContent=({dashboard:"Tổng quan",tasks:"Công việc",notes:"Sổ tay",inbox:"Zalo Inbox",calendar:"Lịch công việc",files:"Tệp tài liệu",sharing:"Chia sẻ",ai:"AI thông minh"})[page];
+}
+document.querySelectorAll(".nav-item[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>showPage(b.dataset.goto));
+document.querySelector("#taskSearch").oninput=renderTasks; document.querySelector("#taskFilter").onchange=renderTasks; document.querySelector("#noteSearch").oninput=renderNotes;
+document.querySelector("#addTaskBtn").onclick=()=>taskModal();
+document.querySelector("#addNoteBtn").onclick=()=>noteModal();
+document.querySelector("#quickAddBtn").onclick=()=>choiceModal();
+function openModal(title,html) { document.querySelector("#modalTitle").textContent=title;document.querySelector("#modalBody").innerHTML=html;document.querySelector("#modal").classList.remove("hidden"); }
+function closeModal(){document.querySelector("#modal").classList.add("hidden")}
+document.querySelector("#closeModal").onclick=closeModal;document.querySelector("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+function choiceModal(){openModal("Bạn muốn tạo gì?",`<div class="stack-form"><button class="secondary full" id="chooseTask">＋ Công việc mới</button><button class="secondary full" id="chooseNote">▤ Ghi chú mới</button></div>`);document.querySelector("#chooseTask").onclick=()=>taskModal();document.querySelector("#chooseNote").onclick=()=>noteModal();}
+function taskModal(existing=null,fromInbox=null) {
+  const t=existing||{};
+  openModal(existing?"Chỉnh sửa công việc":"Tạo công việc mới",`<form id="taskForm" class="modal-form"><label>Tên công việc *</label><input id="tTitle" required value="${safe(t.title||"")}" placeholder="Ví dụ: Hoàn thành báo cáo"><label>Mô tả</label><textarea id="tDesc" rows="3">${safe(t.description||fromInbox?.content||"")}</textarea><label>Hạn hoàn thành</label><input id="tDue" type="date" value="${safe(t.dueDate||"")}"><label>Mức độ ưu tiên</label><select id="tPriority"><option value="normal">Bình thường</option><option value="high">Cao</option><option value="low">Thấp</option></select><label>Trạng thái</label><select id="tStatus"><option value="todo">Chưa thực hiện</option><option value="doing">Đang thực hiện</option><option value="done">Hoàn thành</option></select><div class="form-actions"><button type="button" class="secondary" id="cancelTask">Hủy</button><button class="primary">Lưu công việc</button></div></form>`);
+  document.querySelector("#tPriority").value=t.priority||"normal";document.querySelector("#tStatus").value=t.status||"todo";
+  document.querySelector("#cancelTask").onclick=closeModal;
+  document.querySelector("#taskForm").onsubmit=async e=>{e.preventDefault();const data={title:document.querySelector("#tTitle").value.trim(),description:document.querySelector("#tDesc").value.trim(),dueDate:document.querySelector("#tDue").value,priority:document.querySelector("#tPriority").value,status:document.querySelector("#tStatus").value,source:t.source|| (fromInbox?"Zalo":"Nhập thủ công")};try{if(existing)await patchRecord("tasks",existing.id,data);else await addRecord("tasks",data);closeModal();}catch(err){toast(err.message)}};
+}
+function noteModal(existing=null,fromInbox=null) {
+  const n=existing||{};
+  openModal(existing?"Chỉnh sửa ghi chú":"Tạo ghi chú mới",`<form id="noteForm" class="modal-form"><label>Tiêu đề *</label><input id="nTitle" required value="${safe(n.title||"")}" placeholder="Tên ghi chú"><label>Nội dung</label><textarea id="nContent" rows="7">${safe(n.content||fromInbox?.content||"")}</textarea><label>Danh mục</label><input id="nCategory" value="${safe(n.category||"Cá nhân")}" placeholder="Cá nhân, học tập, công việc..."><div class="form-actions"><button type="button" class="secondary" id="cancelNote">Hủy</button><button class="primary">Lưu ghi chú</button></div></form>`);
+  document.querySelector("#cancelNote").onclick=closeModal;
+  document.querySelector("#noteForm").onsubmit=async e=>{e.preventDefault();const data={title:document.querySelector("#nTitle").value.trim(),content:document.querySelector("#nContent").value.trim(),category:document.querySelector("#nCategory").value.trim(),source:fromInbox?"Zalo":"Nhập thủ công"};try{if(existing)await patchRecord("notes",existing.id,data);else await addRecord("notes",data);closeModal();}catch(err){toast(err.message)}};
+}
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("button");if(!b)return;
+ try{
+  if(b.dataset.editTask){const t=tasks.find(x=>x.id===b.dataset.editTask);taskModal(t)}
+  if(b.dataset.deleteTask)await removeRecord("tasks",b.dataset.deleteTask);
+  if(b.dataset.editNote){const n=notes.find(x=>x.id===b.dataset.editNote);noteModal(n)}
+  if(b.dataset.deleteNote)await removeRecord("notes",b.dataset.deleteNote);
+  if(b.dataset.deleteInbox)await removeRecord("inbox",b.dataset.deleteInbox);
+  if(b.dataset.inboxTask){const i=inbox.find(x=>x.id===b.dataset.inboxTask);taskModal(null,i)}
+  if(b.dataset.inboxNote){const i=inbox.find(x=>x.id===b.dataset.inboxNote);noteModal(null,i)}
+ }catch(err){toast(err.message)}
+});
+document.addEventListener("change",async e=>{if(e.target.matches("[data-done]")){const t=tasks.find(x=>x.id===e.target.dataset.done);if(t)await patchRecord("tasks",t.id,{status:e.target.checked?"done":"todo"});}});
+document.querySelector("#inboxForm").onsubmit=async e=>{e.preventDefault();const content=document.querySelector("#inboxContent").value.trim();if(!content)return;await addRecord("inbox",{content,source:document.querySelector("#inboxSource").value.trim()||"Zalo"});document.querySelector("#inboxContent").value="";document.querySelector("#inboxSource").value="";document.querySelector("#analysisResult").classList.add("hidden");};
+document.querySelector("#analyzeBtn").onclick=()=>{
+ const text=document.querySelector("#inboxContent").value.trim();if(!text){toast("Hãy dán nội dung trước.");return}
+ const dateMatch=text.match(/\b(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{4}))?\b/);
+ const timeMatch=text.match(/\b(\d{1,2})\s*(?:h|giờ)\s*(\d{0,2})\b/i);
+ const result=document.querySelector("#analysisResult");
+ let hints=[];if(/hoàn thành|gửi|nộp|chuẩn bị|làm|thực hiện|báo cáo|đăng ký/i.test(text))hints.push("Có vẻ đây là nội dung giao việc.");else hints.push("Chưa nhận diện rõ yêu cầu công việc.");
+ if(dateMatch)hints.push("Phát hiện ngày: "+dateMatch[0]+".");if(timeMatch)hints.push("Phát hiện giờ: "+timeMatch[0]+".");
+ hints.push("Hãy kiểm tra lại ngày và giờ trước khi tạo công việc.");
+ result.textContent=hints.join(" ");result.classList.remove("hidden");
+};
+
+// ===== CasonNote Full: tệp, chia sẻ, nhắc việc và AI endpoint =====
+async function loadExtras() {
+  if (!currentUser) return;
+  try {
+    const [fSnap, inSnap, outSnap] = await Promise.all([
+      getDocs(query(userCol("files"), orderBy("createdAt","desc"))),
+      getDocs(query(collection(db,"sharedTasks"), where("recipientEmail","==",currentUser.email))),
+      getDocs(query(collection(db,"sharedTasks"), where("ownerUid","==",currentUser.uid), orderBy("createdAt","desc")))
+    ]);
+    files = fSnap.docs.map(d=>({id:d.id,...d.data()}));
+    sharedIncoming = inSnap.docs.map(d=>({id:d.id,...d.data()}));
+    sharedOutgoing = outSnap.docs.map(d=>({id:d.id,...d.data()}));
+    renderExtras();
+  } catch(e) { console.warn("Không tải được dữ liệu mở rộng:",e); }
+}
+function renderExtras() {
+  const fileEl=document.querySelector("#filesList");
+  if(fileEl) fileEl.innerHTML=files.length?files.map(f=>`<div class="inbox-item"><b>${safe(f.name)}</b><p>${safe(f.type||"Tệp") } · ${(f.size/1024/1024).toFixed(2)} MB</p><a href="${safe(f.url)}" target="_blank" rel="noopener">Mở / tải tệp</a> <button class="mini-btn" data-delete-file="${f.id}">Xóa</button></div>`).join(""):"Chưa có tệp nào.";
+  const incoming=document.querySelector("#sharedIncoming");
+  if(incoming) incoming.innerHTML=sharedIncoming.length?sharedIncoming.map(x=>`<div class="inbox-item"><b>${safe(x.title)}</b><p>${safe(x.description||"")}</p><small>Người giao: ${safe(x.ownerEmail||"Người dùng CasonNote")} · Hạn: ${safe(x.dueDate||"Không đặt")}</small><div class="row-actions"><button class="mini-btn" data-shared-done="${x.id}">Đánh dấu hoàn thành</button></div></div>`).join(""):"Chưa có công việc được chia sẻ.";
+  const outgoing=document.querySelector("#sharedOutgoing");
+  if(outgoing) outgoing.innerHTML=sharedOutgoing.length?sharedOutgoing.map(x=>`<div class="inbox-item"><b>${safe(x.title)}</b><p>Gửi tới: ${safe(x.recipientEmail)} · Trạng thái: ${safe(x.status||"todo")}</p></div>`).join(""):"Bạn chưa chia sẻ công việc nào.";
+}
+const fileInput=document.querySelector("#fileInput");
+if(fileInput) fileInput.addEventListener("change", async e=>{
+  const file=e.target.files?.[0]; if(!file) return;
+  const allowed=["image/jpeg","image/png","image/webp","application/pdf","application/msword","application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
+  if(!allowed.includes(file.type)){toast("Chỉ hỗ trợ ảnh, PDF, DOC và DOCX.");e.target.value="";return;}
+  if(file.size>15*1024*1024){toast("Tệp tối đa 15 MB.");e.target.value="";return;}
+  try {
+    const path=`users/${currentUser.uid}/${Date.now()}_${file.name.replace(/[^\w.\-]/g,"_")}`;
+    const ref=storageRef(storage,path);
+    await uploadBytes(ref,file,{contentType:file.type});
+    const url=await getDownloadURL(ref);
+    await addRecord("files",{name:file.name,type:file.type,size:file.size,path,url});
+    await loadExtras(); toast("Đã tải tệp lên.");
+  } catch(err){toast("Tải tệp thất bại: "+err.message);}
+  e.target.value="";
+});
+const shareForm=document.querySelector("#shareForm");
+if(shareForm) shareForm.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const email=document.querySelector("#shareEmail").value.trim().toLowerCase();
+  const title=document.querySelector("#shareTitle").value.trim();
+  const description=document.querySelector("#shareDescription").value.trim();
+  const dueDate=document.querySelector("#shareDue").value;
+  if(email===currentUser.email.toLowerCase()){toast("Bạn không thể chia sẻ cho chính mình.");return;}
+  try{
+    await addDoc(collection(db,"sharedTasks"),{title,description,dueDate,recipientEmail:email,ownerUid:currentUser.uid,ownerEmail:currentUser.email,status:"todo",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+    shareForm.reset(); await loadExtras(); toast("Đã gửi lời giao việc. Người nhận cần có tài khoản CasonNote bằng email này.");
+  }catch(err){toast("Chia sẻ thất bại: "+err.message);}
+});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  try{
+    if(b.dataset.deleteFile){
+      const f=files.find(x=>x.id===b.dataset.deleteFile); if(!f)return;
+      await deleteObject(storageRef(storage,f.path));
+      await deleteDoc(doc(db,"users",currentUser.uid,"files",f.id));
+      await loadExtras(); toast("Đã xóa tệp.");
+    }
+    if(b.dataset.sharedDone){
+      await updateDoc(doc(db,"sharedTasks",b.dataset.sharedDone),{status:"done",updatedAt:serverTimestamp()});
+      await loadExtras(); toast("Đã cập nhật trạng thái.");
+    }
+  }catch(err){toast("Thao tác thất bại: "+err.message);}
+});
+
+// Nhắc việc bằng Notification API khi ứng dụng đang mở. Trình duyệt không thể bảo đảm chạy nền nếu đóng trang.
+async function enableReminders(){
+  if(!("Notification" in window)){toast("Trình duyệt không hỗ trợ thông báo.");return;}
+  const permission=await Notification.requestPermission();
+  if(permission==="granted"){localStorage.setItem("casonnote_reminders","on");toast("Đã bật nhắc việc khi CasonNote đang mở.");checkReminders();}
+  else toast("Bạn chưa cấp quyền thông báo.");
+}
+const remindedKeys=new Set();
+function checkReminders(){
+  if(!currentUser || Notification.permission!=="granted" || localStorage.getItem("casonnote_reminders")!=="on") return;
+  const now=new Date();
+  tasks.filter(t=>t.status!=="done"&&t.dueDate).forEach(t=>{
+    const due=new Date(t.dueDate+"T09:00:00");
+    const mins=(due-now)/60000;
+    const key=currentUser.uid+":"+t.id+":"+t.dueDate;
+    if(mins>=0&&mins<=60&&!remindedKeys.has(key)){
+      new Notification("CasonNote – Sắp đến hạn",{body:t.title+" · Hạn: "+dateText(t.dueDate)});
+      remindedKeys.add(key);
+    }
+  });
+}
+setInterval(checkReminders,60000);
+const reminderBtn=document.querySelector("#enableReminders");
+if(reminderBtn) reminderBtn.onclick=enableReminders;
+
+// AI thật phải gọi backend/Cloud Function; không đặt API key bí mật trong HTML.
+const aiEndpointInput=document.querySelector("#aiEndpoint");
+const savedEndpoint=localStorage.getItem("casonnote_ai_endpoint")||"";
+if(aiEndpointInput) aiEndpointInput.value=savedEndpoint;
+const saveAiBtn=document.querySelector("#saveAiEndpoint");
+if(saveAiBtn) saveAiBtn.onclick=()=>{localStorage.setItem("casonnote_ai_endpoint",aiEndpointInput.value.trim());toast("Đã lưu địa chỉ AI backend trên thiết bị này.");};
+const smartAnalyzeBtn=document.querySelector("#smartAnalyzeBtn");
+if(smartAnalyzeBtn) smartAnalyzeBtn.onclick=async()=>{
+  const content=document.querySelector("#smartAiContent").value.trim();
+  const endpoint=localStorage.getItem("casonnote_ai_endpoint")||"";
+  if(!content){toast("Hãy nhập hoặc dán nội dung cần phân tích.");return;}
+  if(!endpoint){toast("Chưa cấu hình AI backend. Dùng phân tích từ khóa trong Zalo Inbox hoặc cấu hình endpoint an toàn.");return;}
+  smartAnalyzeBtn.disabled=true; smartAnalyzeBtn.textContent="Đang phân tích...";
+  try{
+    const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:content,userId:currentUser.uid})});
+    if(!res.ok) throw new Error("Backend trả về HTTP "+res.status);
+    const data=await res.json();
+    document.querySelector("#smartAiResult").textContent=JSON.stringify(data,null,2);
+    document.querySelector("#smartAiResult").classList.remove("hidden");
+  }catch(err){toast("AI chưa kết nối được: "+err.message);}
+  finally{smartAnalyzeBtn.disabled=false;smartAnalyzeBtn.textContent="✦ Phân tích bằng AI";}
+};
+
+function toast(msg){const el=document.querySelector("#toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600)}
+function friendlyError(e){
+  const map={
+    "auth/email-already-in-use":"Email này đã được đăng ký. Hãy đăng nhập hoặc dùng email khác.",
+    "auth/invalid-email":"Email không hợp lệ. Hãy kiểm tra lại địa chỉ email.",
+    "auth/weak-password":"Mật khẩu quá yếu. Hãy dùng ít nhất 6 ký tự.",
+    "auth/invalid-credential":"Email hoặc mật khẩu không đúng.",
+    "auth/user-not-found":"Không tìm thấy tài khoản này. Hãy tạo tài khoản trước.",
+    "auth/wrong-password":"Mật khẩu không đúng.",
+    "auth/network-request-failed":"Không thể kết nối mạng. Hãy kiểm tra Internet.",
+    "auth/operation-not-allowed":"Firebase chưa bật đăng nhập Email/Password. Vào Authentication → Sign-in method để bật.",
+    "auth/unauthorized-domain":"Tên miền hiện tại chưa được cho phép. Vào Authentication → Settings → Authorized domains để thêm tên miền.",
+    "auth/too-many-requests":"Bạn thử quá nhiều lần. Hãy chờ một lúc rồi thử lại.",
+    "auth/invalid-api-key":"Firebase API key không hợp lệ. Hãy sao chép lại firebaseConfig.",
+    "auth/app-not-authorized":"Ứng dụng web chưa được cấp quyền trong dự án Firebase. Kiểm tra lại cấu hình ứng dụng web."
+  };
+  return map[e?.code] || e?.message || "Có lỗi xảy ra. Hãy mở Console (F12) để xem chi tiết.";
+}
+
+</script>
+</body>
+</html>
